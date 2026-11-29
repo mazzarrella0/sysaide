@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sysaide"
+version = "0.3.0"
+description = "Local, permission-gated storage & app manager for Windows (ID/EN CLI + menu)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["psutil>=5.9", "rich>=13", "questionary>=2"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+sysaide = "sysaide.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["sysaide*"]
+
+[tool.setuptools.package-data]
+sysaide = ["locales/*.json"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+# long regex/data lines are intentional; the formatter handles the rest
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
